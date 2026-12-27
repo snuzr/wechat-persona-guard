@@ -21,7 +21,7 @@ description: >-
 
 - 主文档：[README.md](./README.md)
 - 配置模板：[config/config.example.json](./config/config.example.json)（校验模式：[config/config.schema.json](./config/config.schema.json)）
-- 6 套 RP 预设：[presets/](./presets/)（`dual-detective` / `calm-secretary` / `warm-companion` / `witty-friend` / `minimal-safe` / `tsundere-scholar`）
+- 5 套 RP 预设：[presets/](./presets/)（`calm-secretary` / `warm-companion` / `witty-friend` / `minimal-safe` / `tsundere-scholar`）
 - 详细参数文档：[references/configuration-guide.md](./references/configuration-guide.md)
 - RP 人格设计指南：[references/persona-design.md](./references/persona-design.md)
 - 防误回锁工作流：[references/target-lock-workflow.md](./references/target-lock-workflow.md)
@@ -88,7 +88,7 @@ description: >-
    - 维护轻量会话态：`current_mood`（初始 `emotion_state.initial_mood`，沿 `mood_axis` 演进）、`pressure_score`（初始 `0`）、`session_memory_notes`（最多保留 `memory_notes_per_session` 条非敏感剧情要点）、`active_persona`（`primary` / `secondary`）。
    - **压力计推进**：每轮收到质疑、催促、挑衅或 `secondary.trigger_keywords` 时累加压力：
      - `pressure_score >= threshold_to_hint` → 进入 `level_1_hint`（轻微流露锋芒/反差）；
-     - `pressure_score >= threshold_to_shift`（且 `secondary.enabled=true`）→ 切至 `secondary`（如锋芒副人格或直率护短模式），严格保持合规与无辱骂；
+     - `pressure_score >= threshold_to_shift`（且 `secondary.enabled=true`）→ 切至 `secondary`（如直率护短模式），严格保持合规与无辱骂；
      - 对方语气缓和、转移话题或致歉 → 按 `decay_on_calm_turn` 衰减，归零并满足 `cooldown_turns` 后平稳切回 `primary`。
    - **叙事风格与动作限制**：按 `narration_style`（`dialogue_only` / `subtle_action` / `theatrical`）生成对白，括号/舞台动作总数不得超过 `stage_direction_limit`，可自然衔接 `plot_hooks` 增强沉浸感。
    - **OOC 护栏与诚实披露**：平时遵守 `ooc_guard.forbidden_meta_phrases` 不主动出戏（避免“作为AI语言模型”等打破氛围的套话）；**但当对方直接询问身份（“你是谁/是不是真人”）或触发安全/合规边界时，`persona.identity_policy`（`disclose_ai` 与 `when_asked_who_are_you`）优先级高于 `ooc_guard`**，必须诚实回应，且绝不输出 `forbidden_identity_keywords`。

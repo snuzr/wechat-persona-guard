@@ -8,7 +8,7 @@
 
 一个专为 **Google Antigravity**（及兼容 [`SKILL.md`](./SKILL.md) 的智能体框架）打造的 **PC 微信 4.x（`Weixin.exe`）角色扮演优先（RP-Ready）自动/辅助回复与双引擎防漏监测 Skill**，基于 **Enhanced Windows-MCP v3.1** 构建。
 
-它一方面通过 **启动只读扫描 → 用户选定目标 → 发送前标题三重校验（`target_lock`）** 杜绝回错人、误发群聊的风险；另一方面通过 **OCR 快检 + 位移/间距异常检测 + 视觉防漏兜底（阅后即删）** 解决 PC 微信 4.x 容易漏掉短句、标点、表情包与红点的痛点，并内置完整的 **世界观 / 情绪压力计 / OOC 防护 / 剧情记忆** 角色扮演引擎与 6 套即用预设。
+它一方面通过 **启动只读扫描 → 用户选定目标 → 发送前标题三重校验（`target_lock`）** 杜绝回错人、误发群聊的风险；另一方面通过 **OCR 快检 + 位移/间距异常检测 + 视觉防漏兜底（阅后即删）** 解决 PC 微信 4.x 容易漏掉短句、标点、表情包与红点的痛点，并内置完整的 **世界观 / 情绪压力计 / OOC 防护 / 剧情记忆** 角色扮演引擎与 5 套即用预设。
 
 ## 核心特性
 
@@ -33,13 +33,12 @@
 - **阅后即删零残留**：所有 `media_*.png` 临时截图在核验完成后立即删除，磁盘零残留。
 - **自适应动态频率**：活跃/输入期 **2s**、常态 **6s**、空闲退避至 **15s / 30s**，兼顾秒回与额度控制。
 
-### 4. 6 套开箱即用 RP 预设
+### 4. 5 套开箱即用 RP 预设
 
 所有预设均位于 [`./presets/`](./presets/) 目录，可直接加载或作为二创模板：
 
 | 预设 ID | 定位与风格 | 副人格 / 压力机制 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| `dual-detective` | 冷静高智商推理搭档 | 开启（压力触发锋芒副人格） | 悬疑感 RP、熟人趣味博弈 |
 | `calm-secretary` | 冷静专业职场秘书 | 关闭 | 工作沟通、礼貌待回、拟稿辅助 |
 | `warm-companion` | 温柔元气日常搭子 | 关闭 | 日常闲聊、情绪陪伴、晚间轻对话 |
 | `witty-friend` | 幽默调皮损友 | 关闭（可选开启） | 熟人吐槽、轻松接梗 |
@@ -92,12 +91,11 @@ wechat-persona-guard/
 │   ├── config.example.json              # 全量配置模板（含 target_lock 与 persona.roleplay）
 │   └── config.schema.json               # JSON Schema 校验定义
 ├── presets/
-│   ├── dual-detective.json              # 预设 1：高智商双人格侦探
-│   ├── calm-secretary.json              # 预设 2：冷静专业职场秘书
-│   ├── warm-companion.json              # 预设 3：温柔元气日常搭子
-│   ├── witty-friend.json                # 预设 4：幽默调皮损友
-│   ├── minimal-safe.json                # 预设 5：极简安全占位
-│   └── tsundere-scholar.json            # 预设 6：嘴硬心软学院派学者
+│   ├── calm-secretary.json              # 预设 1：冷静专业职场秘书
+│   ├── warm-companion.json              # 预设 2：温柔元气日常搭子
+│   ├── witty-friend.json                # 预设 3：幽默调皮损友
+│   ├── minimal-safe.json                # 预设 4：极简安全占位
+│   └── tsundere-scholar.json            # 预设 5：嘴硬心软学院派学者
 ├── references/
 │   ├── configuration-guide.md           # 配置项逐项详解（中文）
 │   ├── persona-design.md                # RP 人格、压力计与情绪状态设计指南
@@ -270,7 +268,7 @@ python .\scripts\cleanup_screenshots.py --path . --recursive
 | [SKILL.md](./SKILL.md) | 核心 Skill 定义、五步工作流与执行准则 |
 | [config/config.example.json](./config/config.example.json) | 完整可编辑的配置模板 |
 | [config/config.schema.json](./config/config.schema.json) | JSON Schema 校验规范 |
-| [presets/](./presets/) | 6 套开箱即用的 RP 人格预设目录 |
+| [presets/](./presets/) | 5 套开箱即用的 RP 人格预设目录 |
 | [references/configuration-guide.md](./references/configuration-guide.md) | 全配置分组与参数逐项说明 |
 | [references/persona-design.md](./references/persona-design.md) | 角色扮演、情绪压力计与 OOC 防护设计指南 |
 | [references/target-lock-workflow.md](./references/target-lock-workflow.md) | 启动扫描、目标锁定与防回错三重校验详解 |

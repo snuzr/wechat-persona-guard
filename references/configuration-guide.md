@@ -51,13 +51,13 @@ python .\scripts\validate_config.py .\config\config.local.json --presets .\prese
 
 ## 4. `persona`（自主人格、双人格与角色扮演引擎）
 
-> 深入的 RP 玩法、压力计调优与 6 套预设对比见 [references/persona-design.md](./persona-design.md)。
+> 深入的 RP 玩法、压力计调优与 5 套预设对比见 [references/persona-design.md](./persona-design.md)。
 
 ### 基础与双人格字段
 
 | 字段 | 类型 | 说明 |
 | :--- | :--- | :--- |
-| `preset` | string | `presets/` 下的预设 ID（`dual-detective` / `calm-secretary` / `warm-companion` / `witty-friend` / `minimal-safe` / `tsundere-scholar`）或 `"custom"` |
+| `preset` | string | `presets/` 下的预设 ID（`calm-secretary` / `warm-companion` / `witty-friend` / `minimal-safe` / `tsundere-scholar`）或 `"custom"` |
 | `owner_display_name` | string | 本尊称呼（占位符，勿填真实敏感姓名后提交到仓库） |
 | `identity_policy.disclose_ai` | boolean | 当对方询问身份时，是否允许诚实告知 AI 分身身份 |
 | `identity_policy.when_asked_who_are_you` | string | 对方问“你是谁”时的统一口径 |

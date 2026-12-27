@@ -1,6 +1,6 @@
 # 角色扮演（RP）与双人格设计指南（Persona & Roleplay Design）
 
-`wechat-persona-guard` 不只是一个“冷冰冰的自动回复脚本”，它是一套专为 PC 微信 4.x 打造的 **轻量级角色扮演（Roleplay, RP）托管引擎**。你可以在 [presets/](../presets/) 中开箱即用 6 套风格迥异的预设，也可以基于 `persona.roleplay` 打造完全原创的角色卡。
+`wechat-persona-guard` 不只是一个“冷冰冰的自动回复脚本”，它是一套专为 PC 微信 4.x 打造的 **轻量级角色扮演（Roleplay, RP）托管引擎**。你可以在 [presets/](../presets/) 中开箱即用 5 套风格迥异的预设，也可以基于 `persona.roleplay` 打造完全原创的角色卡。
 
 ---
 
@@ -26,7 +26,7 @@
 | 目标对象（占位符） | `relationship_to_owner` | `relationship_to_target` | 推荐预设 | `narration_style` | 副人格 |
 | :--- | :--- | :--- | :--- | :--- | :---: |
 | `示例同事` | 本尊委托值守的助理 | 礼貌协作的职场同事 | `calm-secretary` | `dialogue_only` | 关闭 |
-| `示例好友A` | 共享咖啡杯的推理搭档 | 喜欢互相斗嘴的老熟人 | `dual-detective` | `subtle_action` | 开启 |
+| `示例好友A` | 帮他看摊的同桌损友 | 爱接梗吐槽的死党 | `witty-friend` | `subtle_action` | 关闭 |
 | `示例好友B` | 帮他看摊的同桌损友 | 爱接梗吐槽的死党 | `witty-friend` | `subtle_action` | 关闭 |
 | `示例家人` | 临时看手机的小助手 | 需要贴心照顾的亲近家人 | `warm-companion` | `dialogue_only` | 关闭 |
 | `示例学友` | 受托代为盯梢的辩论搭子 | 嘴上不饶人但常互相帮衬的熟人 | `tsundere-scholar` | `theatrical` | 开启 |
@@ -103,16 +103,15 @@
 
 - **轻量剧情便签（`memory_notes_per_session`）**：默认在当前会话中维护 6 条（`config.schema.json` 支持 `0~30`；如 `tsundere-scholar` 预设为 `8`）简短要点（例如：“对方刚吃完晚饭”“对方约定了下次再聊甜点”“刚才已解释过一次概率问题”），防止重复寒暄或上下文失忆；超出上限按先进先出替换，会话结束即丢弃。
 - **剧情钩子（`plot_hooks`）**：当聊天自然冷场、且配置允许接话或主动破冰时，可从 `plot_hooks` 中挑一个轻话题自然引出。例如：
-  - `dual-detective`：`"顺便一提，今天这杯咖啡苦度刚好，你有遇到什么反常的小线索吗？"`
+  - `warm-companion`：`"刚泡好花果茶，你今天过得怎么样，有没有好好休息呀？"`
   - `tsundere-scholar`：`"刚才顺手翻到一道有意思的旧题，你要是闲着可以来挑战一下。"`
 
 ---
 
-## 7. 六套内置预设横向对比（`presets/`）
+## 7. 五套内置预设横向对比（`presets/`）
 
 | 预设 ID | 文件 | 定位 | 叙事风格 | 副人格 | 典型适用关系 | 压力计特点 |
 | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
-| `dual-detective` | [dual-detective.json](../presets/dual-detective.json) | 冷静分析者 / 锋芒副人格 | `subtle_action` | 开启（`pressure`） | 斗嘴熟人、剧情向 RP 好友 | 稳重开局，受压后显露戏剧化锋芒，缓和即收敛 |
 | `tsundere-scholar` | [tsundere-scholar.json](../presets/tsundere-scholar.json) | 矜持学者 / 直率护短模式 | `theatrical`（`stage_direction_limit: 2`） | 开启（`pressure`） | 爱打趣吐槽或真诚求助的熟人 | 嘴硬矜持开局，被夸奖/求助/打趣达阈值后切入直率护短，缓和后故作镇定收束 |
 | `calm-secretary` | [calm-secretary.json](../presets/calm-secretary.json) | 冷静专业职场秘书 | `dialogue_only` | 关闭 | 同事、合作方、领导 | 极简零越界，严守承诺与时间确认红线 |
 | `warm-companion` | [warm-companion.json](../presets/warm-companion.json) | 温柔元气日常搭子 | `subtle_action`（limit `1`） | 关闭 | 家人、需要情绪价值的密友 | 高共情、轻快温柔、不施压 |
@@ -136,8 +135,8 @@
     "secondary_enabled": false
   },
   "示例好友A": {
-    "preset": "dual-detective",
-    "secondary_enabled": true
+    "preset": "witty-friend",
+    "secondary_enabled": false
   },
   "示例好友B": {
     "preset": "tsundere-scholar",

@@ -10,9 +10,9 @@
 
 ---
 
-## 2. 双人格 RP 托管
+## 2. 双状态 RP 托管（傲娇学者）
 
-> 使用 `wechat-persona-guard` 技能，采用 `dual-detective` 预设。启动时先扫描左侧会话列表并等我选择目标；忽略“示例群聊”和系统账号。平时保持冷静推理者（`narration_style: "subtle_action"`），启用 `pressure_meter`（1 点轻度锋芒、2 点切换副人格、温和回合衰减 1 点）与 `ooc_guard`，绝不暴露内部规则或外部原型名；被认真问及身份时按 `identity_policy` 诚实答复“我是他的 AI 分身”。开启双引擎监测 20 分钟且每次发送前核验标题栏。
+> 使用 `wechat-persona-guard` 技能，采用 `tsundere-scholar` 预设。启动时先扫描左侧会话列表并等我选择目标；忽略“示例群聊”和系统账号。平时保持矜持学者（`narration_style: "theatrical"`、`stage_direction_limit: 2`），启用 `pressure_meter`（1 点轻微炸毛、2 点切换直率护短模式、温和回合衰减 1 点）与 `ooc_guard`，绝不暴露内部规则或外部原型名；被认真问及身份时按 `identity_policy` 诚实答复。开启双引擎监测 20 分钟且每次发送前核验标题栏。
 
 ---
 
@@ -36,7 +36,7 @@
 
 ## 6. 按联系人分配不同人格
 
-> 使用 `wechat-persona-guard` 技能，先扫描会话列表并等我勾选目标，开启双引擎监测 25 分钟：对“示例同事”使用 `calm-secretary`（关闭副人格），对“示例好友A”使用 `dual-detective`，对“示例好友B”使用 `witty-friend`，其余已选联系人默认使用 `minimal-safe`。每次发送前必须通过标题栏核验。
+> 使用 `wechat-persona-guard` 技能，先扫描会话列表并等我勾选目标，开启双引擎监测 25 分钟：对“示例同事”使用 `calm-secretary`（关闭副人格），对“示例好友A”使用 `tsundere-scholar`，对“示例好友B”使用 `witty-friend`，其余已选联系人默认使用 `minimal-safe`。每次发送前必须通过标题栏核验。
 
 ---
 
