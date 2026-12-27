@@ -6,8 +6,6 @@
 python .\scripts\validate_config.py .\config\config.local.json --presets .\presets
 ```
 
-> 英文读者可参阅完整英文指南：[references/en-usage-guide.md](./en-usage-guide.md)。
-
 ---
 
 ## 1. `meta`（元信息）

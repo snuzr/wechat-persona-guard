@@ -19,7 +19,7 @@ description: >-
 
 ## 目录导航（按需读取）
 
-- 主文档：[README.md](./README.md) ｜ [README_EN.md](./README_EN.md)
+- 主文档：[README.md](./README.md)
 - 配置模板：[config/config.example.json](./config/config.example.json)（校验模式：[config/config.schema.json](./config/config.schema.json)）
 - 6 套 RP 预设：[presets/](./presets/)（`dual-detective` / `calm-secretary` / `warm-companion` / `witty-friend` / `minimal-safe` / `tsundere-scholar`）
 - 详细参数文档：[references/configuration-guide.md](./references/configuration-guide.md)
@@ -27,7 +27,6 @@ description: >-
 - 防误回锁工作流：[references/target-lock-workflow.md](./references/target-lock-workflow.md)
 - 双引擎防漏原理：[references/dual-engine-detection.md](./references/dual-engine-detection.md)
 - 安全护栏与排错：[references/safety-and-troubleshooting.md](./references/safety-and-troubleshooting.md)
-- 英文完整指南：[references/en-usage-guide.md](./references/en-usage-guide.md)
 - 启动话术与脱敏演练：[examples/start-prompts.md](./examples/start-prompts.md)、[examples/scenario-walkthrough.md](./examples/scenario-walkthrough.md)
 - 辅助脚本：[scripts/validate_config.py](./scripts/validate_config.py)、[scripts/cleanup_screenshots.py](./scripts/cleanup_screenshots.py)、[scripts/install_skill.ps1](./scripts/install_skill.ps1)
 

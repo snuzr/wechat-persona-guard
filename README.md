@@ -10,8 +10,6 @@
 
 它一方面通过 **启动只读扫描 → 用户选定目标 → 发送前标题三重校验（`target_lock`）** 杜绝回错人、误发群聊的风险；另一方面通过 **OCR 快检 + 位移/间距异常检测 + 视觉防漏兜底（阅后即删）** 解决 PC 微信 4.x 容易漏掉短句、标点、表情包与红点的痛点，并内置完整的 **世界观 / 情绪压力计 / OOC 防护 / 剧情记忆** 角色扮演引擎与 6 套即用预设。
 
-> [English README](./README_EN.md) | [English Detailed Guide](./references/en-usage-guide.md)
-
 ## 核心特性
 
 ### 1. 角色扮演优先引擎（`persona.roleplay`）
@@ -87,8 +85,7 @@ flowchart TD
 ```text
 wechat-persona-guard/
 ├── SKILL.md                             # 核心 Skill 指令（工作流与行为约束）
-├── README.md                            # 中文 GitHub 主页与完整使用指南
-├── README_EN.md                         # 英文 GitHub 主页与完整使用指南
+├── README.md                            # GitHub 主页与完整使用指南
 ├── LICENSE                              # MIT 开源协议
 ├── .gitignore                           # 排除本地私有配置、截图与日志
 ├── config/
@@ -106,10 +103,9 @@ wechat-persona-guard/
 │   ├── persona-design.md                # RP 人格、压力计与情绪状态设计指南
 │   ├── target-lock-workflow.md          # 启动扫描、目标锁定与防回错流程详解
 │   ├── dual-engine-detection.md         # 双引擎防漏与标题区域校验原理
-│   ├── safety-and-troubleshooting.md    # 合规护栏、停机码与排错指南
-│   └── en-usage-guide.md                # 英文完整使用与 RP 配置指南
+│   └── safety-and-troubleshooting.md    # 合规护栏、停机码与排错指南
 ├── examples/
-│   ├── start-prompts.md                 # 中英文一键启动提示词集合
+│   ├── start-prompts.md                 # 常用一键启动提示词集合
 │   └── scenario-walkthrough.md          # 脱敏完整运行演示（扫描/压力计/拦截误发）
 └── scripts/
     ├── validate_config.py               # 零依赖配置/预设校验与隐私自检脚本
@@ -280,13 +276,11 @@ python .\scripts\cleanup_screenshots.py --path . --recursive
 | [references/target-lock-workflow.md](./references/target-lock-workflow.md) | 启动扫描、目标锁定与防回错三重校验详解 |
 | [references/dual-engine-detection.md](./references/dual-engine-detection.md) | OCR + 视觉兜底与标题区域检测原理 |
 | [references/safety-and-troubleshooting.md](./references/safety-and-troubleshooting.md) | 安全护栏、`TARGET_MISMATCH_LOCK` 与常见问题排错 |
-| [references/en-usage-guide.md](./references/en-usage-guide.md) | 英文版完整使用与 RP 自定义指南 |
-| [examples/start-prompts.md](./examples/start-prompts.md) | 中英文常用一键启动话术 |
+| [examples/start-prompts.md](./examples/start-prompts.md) | 常用一键启动话术 |
 | [examples/scenario-walkthrough.md](./examples/scenario-walkthrough.md) | 脱敏完整运行流程演练 |
 | [scripts/validate_config.py](./scripts/validate_config.py) | 配置校验、预设校验与隐私自检脚本 |
 | [scripts/cleanup_screenshots.py](./scripts/cleanup_screenshots.py) | 临时截图安全清理脚本 |
 | [scripts/install_skill.ps1](./scripts/install_skill.ps1) | 一键安装脚本 |
-| [README_EN.md](./README_EN.md) | 英文 GitHub 主页说明 |
 | [LICENSE](./LICENSE) | MIT 开源许可证 |
 
 ## 常见问题（FAQ）
