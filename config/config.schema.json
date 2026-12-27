@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Gzx11/wechat-persona-guard/config.schema.json",
+  "title": "WeChat Persona Guard Configuration",
+  "type": "object",
+  "required": [
+    "meta",
+    "runtime",
+    "target_lock",
+    "persona",
+    "monitoring",
+    "filters",
+    "reply",
+    "safety",
+    "privacy",
+    "window"
+  ],
+  "$defs": {
+    "roleplay": {
+      "type": "object",
+      "required": [
+        "worldview",
+        "relationship_to_owner",
+        "relationship_to_target",
+        "narration_style",
+        "ooc_guard",
+        "emotion_state",
+        "plot_hooks",
+        "stage_direction_limit"
+      ],
+      "properties": {
+        "worldview": { "type": "string", "minLength": 1 },
+        "relationship_to_owner": { "type": "string", "minLength": 1 },
+        "relationship_to_target": { "type": "string", "minLength": 1 },
+        "narration_style": {
+          "type": "string",
+          "enum": ["dialogue_only", "subtle_action", "theatrical"]
+        },
+        "stage_direction_limit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "ooc_guard": {
+          "type": "object",
+          "required": ["enabled", "strictness", "forbidden_meta_phrases"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "strictness": { "type": "string", "enum": ["low", "medium", "high"] },
+            "forbidden_meta_phrases": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "emotion_state": {
+          "type": "object",
+          "required": [
+            "enabled",
+            "initial_mood",
+            "mood_axis",
+            "memory_notes_per_session",
+            "pressure_meter"
+          ],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "initial_mood": { "type": "string", "minLength": 1 },
+            "mood_axis": {
+              "type": "array",
+              "items": { "type": "string" },
+              "minItems": 1
+            },
+            "memory_notes_per_session": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            },
+            "pressure_meter": {
+              "type": "object",
+              "required": [
+                "threshold_to_hint",
+                "threshold_to_shift",
+                "decay_on_calm_turn"
+              ],
+              "properties": {
+                "threshold_to_hint": { "type": "integer", "minimum": 1, "maximum": 20 },
+                "threshold_to_shift": { "type": "integer", "minimum": 1, "maximum": 30 },
+                "decay_on_calm_turn": { "type": "integer", "minimum": 0, "maximum": 10 }
+              }
+            }
+          }
+        },
+        "plot_hooks": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  },
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["schema_version", "profile_name", "enabled"],
+      "properties": {
+        "schema_version": { "type": "string" },
+        "profile_name": { "type": "string", "minLength": 1 },
+        "enabled": { "type": "boolean" },
+        "language": { "type": "string", "default": "zh-CN" }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["mode", "dry_run", "duration_minutes"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["auto_reply", "draft_only", "alert_only", "proactive_chat"] },
+        "dry_run": { "type": "boolean" },
+        "duration_minutes": { "type": "integer", "minimum": 0, "maximum": 1440 },
+        "stop_at_local_time": { "type": "string", "pattern": "^$|^([01]\\d|2[0-3]):[0-5]\\d$" },
+        "auto_stop_on_farewell": { "type": "boolean" },
+        "farewell_keywords": { "type": "array", "items": { "type": "string" } },
+        "startup_greeting": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "target_contact": { "type": "string" },
+            "template": { "type": "string" }
+          }
+        }
+      }
+    },
+    "target_lock": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "scan_on_startup",
+        "require_user_selection",
+        "selection_mode",
+        "allowed_contacts",
+        "max_scan_items",
+        "verify_header_before_send",
+        "header_match_mode",
+        "header_region_rel",
+        "on_mismatch_action",
+        "max_switch_retries",
+        "lock_single_contact",
+        "mismatch_error_code"
+      ],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "scan_on_startup": { "type": "boolean" },
+        "require_user_selection": { "type": "boolean" },
+        "selection_mode": { "type": "string", "enum": ["interactive", "configured"] },
+        "allowed_contacts": { "type": "array", "items": { "type": "string" } },
+        "max_scan_items": { "type": "integer", "minimum": 1, "maximum": 50 },
+        "verify_header_before_send": { "type": "boolean" },
+        "header_match_mode": { "type": "string", "enum": ["exact", "contains", "fuzzy"] },
+        "header_region_rel": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 0, "maximum": 1 },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "on_mismatch_action": { "type": "string", "enum": ["switch_and_reverify", "pause_and_alert"] },
+        "max_switch_retries": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "lock_single_contact": { "type": "boolean" },
+        "mismatch_error_code": { "type": "string", "minLength": 1 }
+      }
+    },
+    "persona": {
+      "type": "object",
+      "required": ["preset", "owner_display_name", "identity_policy", "roleplay", "primary"],
+      "properties": {
+        "preset": { "type": "string" },
+        "owner_display_name": { "type": "string" },
+        "identity_policy": {
+          "type": "object",
+          "required": ["disclose_ai", "when_asked_who_are_you", "forbidden_identity_keywords"],
+          "properties": {
+            "disclose_ai": { "type": "boolean" },
+            "when_asked_who_are_you": { "type": "string" },
+            "forbidden_identity_keywords": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "roleplay": { "$ref": "#/$defs/roleplay" },
+        "primary": {
+          "type": "object",
+          "required": ["name", "archetype", "speaking_style", "emoji_policy"],
+          "properties": {
+            "name": { "type": "string" },
+            "archetype": { "type": "string" },
+            "traits": { "type": "array", "items": { "type": "string" } },
+            "speaking_style": { "type": "string" },
+            "catchphrases": { "type": "array", "items": { "type": "string" } },
+            "emoji_policy": { "type": "string", "enum": ["always", "moderate", "minimal", "none"] },
+            "emoji_palette": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "secondary": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "name": { "type": "string" },
+            "archetype": { "type": "string" },
+            "trigger_mode": { "type": "string", "enum": ["pressure", "keyword", "manual", "off"] },
+            "trigger_sensitivity": { "type": "string", "enum": ["low", "medium", "high"] },
+            "trigger_keywords": { "type": "array", "items": { "type": "string" } },
+            "escalation_levels": { "type": "object" },
+            "speaking_style": { "type": "string" },
+            "emoji_palette": { "type": "array", "items": { "type": "string" } },
+            "cooldown_turns": { "type": "integer", "minimum": 0, "maximum": 10 },
+            "never_reveal_trigger": { "type": "boolean" }
+          }
+        },
+        "per_contact_overrides": { "type": "object" }
+      }
+    },
+    "monitoring": {
+      "type": "object",
+      "required": ["strategy", "adaptive_polling", "ocr_diff", "visual_fallback"],
+      "properties": {
+        "strategy": { "type": "string", "enum": ["dual_engine", "ocr_only", "image_only"] },
+        "adaptive_polling": {
+          "type": "object",
+          "required": ["active_interval_sec", "normal_interval_sec", "idle_interval_sec"],
+          "properties": {
+            "active_interval_sec": { "type": "number", "minimum": 1, "maximum": 60 },
+            "normal_interval_sec": { "type": "number", "minimum": 2, "maximum": 120 },
+            "idle_interval_sec": { "type": "number", "minimum": 5, "maximum": 300 },
+            "deep_idle_interval_sec": { "type": "number", "minimum": 10, "maximum": 600 },
+            "idle_after_rounds": { "type": "integer", "minimum": 1 },
+            "deep_idle_after_rounds": { "type": "integer", "minimum": 1 },
+            "typing_boost": { "type": "boolean" },
+            "typing_indicators": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "ocr_diff": {
+          "type": "object",
+          "properties": {
+            "detect_y_shift": { "type": "boolean" },
+            "y_shift_threshold_px": { "type": "integer", "minimum": 5, "maximum": 100 },
+            "detect_gap_anomaly_px": { "type": "integer", "minimum": 40, "maximum": 400 },
+            "detect_line_count_change": { "type": "boolean" },
+            "detect_suspicious_tokens": { "type": "array", "items": { "type": "string" } },
+            "detect_left_preview_change": { "type": "boolean" }
+          }
+        },
+        "visual_fallback": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "periodic_every_n_normal_rounds": { "type": "integer", "minimum": 1, "maximum": 50 },
+            "on_ocr_anomaly": { "type": "boolean" },
+            "overlay": { "type": "string", "enum": ["ruler", "none"] },
+            "verify_unread_red_dot": { "type": "boolean" },
+            "verify_bubble_color_direction": { "type": "boolean" }
+          }
+        },
+        "multi_chat": {
+          "type": "object",
+          "properties": {
+            "auto_switch_unread": { "type": "boolean" },
+            "ignore_muted_grey_dot": { "type": "boolean" },
+            "default_contact": { "type": "string" },
+            "return_to_default_contact": { "type": "boolean" },
+            "max_unread_switch_per_cycle": { "type": "integer", "minimum": 1, "maximum": 20 }
+          }
+        }
+      }
+    },
+    "filters": {
+      "type": "object",
+      "required": ["mode", "whitelist_contacts", "blacklist_contacts", "ignore_system_accounts"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["all_except_blacklist", "whitelist_only"] },
+        "whitelist_contacts": { "type": "array", "items": { "type": "string" } },
+        "blacklist_contacts": { "type": "array", "items": { "type": "string" } },
+        "ignore_system_accounts": { "type": "array", "items": { "type": "string" } },
+        "ignore_group_chats": { "type": "boolean" },
+        "group_reply_only_when_mentioned": { "type": "boolean" },
+        "ignore_media_types": { "type": "array", "items": { "type": "string" } },
+        "active_hours": { "type": "object" }
+      }
+    },
+    "reply": {
+      "type": "object",
+      "required": ["max_chars", "max_bubbles_per_reply"],
+      "properties": {
+        "max_chars": { "type": "integer", "minimum": 10, "maximum": 500 },
+        "max_bubbles_per_reply": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "reply_delay_ms_range": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "cooldown_per_contact_sec": { "type": "number", "minimum": 0 },
+        "max_consecutive_auto_replies": { "type": "integer", "minimum": 1, "maximum": 200 },
+        "anti_repeat_window": { "type": "integer", "minimum": 0, "maximum": 50 },
+        "quote_context_messages": { "type": "integer", "minimum": 1, "maximum": 30 },
+        "fallback_on_sticker_or_image": { "type": "string", "enum": ["acknowledge", "ask_clarify", "ignore"] },
+        "proactive_icebreaker": { "type": "object" }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "required": ["strict_compliance", "blocked_topics", "never_auto_handle", "kill_switch_keywords", "stop_on_mcp_errors"],
+      "properties": {
+        "strict_compliance": { "type": "boolean" },
+        "blocked_topics": { "type": "array", "items": { "type": "string" } },
+        "standing_principles": { "type": "array", "items": { "type": "string" } },
+        "never_auto_handle": { "type": "array", "items": { "type": "string" } },
+        "handoff_action": { "type": "string", "enum": ["pause_and_notify_user", "polite_defer_and_notify"] },
+        "handoff_reply_template": { "type": "string" },
+        "anti_spam": { "type": "object" },
+        "kill_switch_keywords": { "type": "array", "items": { "type": "string" } },
+        "stop_on_mcp_errors": { "type": "array", "items": { "type": "string" } },
+        "unverified_send_policy": { "type": "string", "enum": ["readonly_verify_no_resend"] }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "required": ["auto_delete_screenshots", "persist_chat_logs"],
+      "properties": {
+        "auto_delete_screenshots": { "type": "boolean" },
+        "screenshot_glob_patterns": { "type": "array", "items": { "type": "string" } },
+        "persist_chat_logs": { "type": "boolean" },
+        "redact_contact_names_in_logs": { "type": "boolean" },
+        "clipboard_restore": { "type": "boolean" },
+        "cursor_and_focus_restore": { "type": "boolean" }
+      }
+    },
+    "window": {
+      "type": "object",
+      "required": ["process_name", "title_match", "input_box_rel", "chat_split_rel_x", "submit_key"],
+      "properties": {
+        "process_name": { "type": "string" },
+        "title_match": { "type": "string" },
+        "handle_override": { "type": "string" },
+        "input_box_rel": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 0, "maximum": 1 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "chat_split_rel_x": { "type": "number", "minimum": 0.1, "maximum": 0.6 },
+        "bubble_direction_split_rel_x": { "type": "number", "minimum": 0.4, "maximum": 0.9 },
+        "submit_key": { "type": "string", "enum": ["Return", "Ctrl+Return"] },
+        "submit_unverified": { "type": "boolean" },
+        "ocr_lang": { "type": "string" }
+      }
+    }
+  }
+}
